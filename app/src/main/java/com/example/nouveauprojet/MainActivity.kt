@@ -19,6 +19,7 @@ class MainActivity : Activity() {
         val btnSub = findViewById<Button>(R.id.btnSub)
         val btnMul = findViewById<Button>(R.id.btnMul)
         val btnDiv = findViewById<Button>(R.id.btnDiv)
+        val btnPow = findViewById<Button>(R.id.btnPow)
         val tvResultat = findViewById<TextView>(R.id.tvResultat)
 
 // Consigne 5 : éffectuer les calculs
@@ -54,6 +55,19 @@ class MainActivity : Activity() {
 
             if (nombre1 != null && nombre2 != null) {
                 val resultat = nombre1 * nombre2
+                tvResultat.text = "Résultat : $resultat"
+            } else {
+                tvResultat.text = "Veuillez saisir les deux nombres"
+            }
+        }
+// TP5 :
+    // Consigne 2 :  Créer une branche feature-calculatrice pour ajouter une nouvelle fonctionnalité (par exemple,une opération de puissance)
+        btnPow.setOnClickListener {
+            val nombre1 = etNombre1.text.toString().toDoubleOrNull()
+            val nombre2 = etNombre2.text.toString().toDoubleOrNull()
+
+            if (nombre1 != null && nombre2 != null) {
+                val resultat = Math.pow(nombre1, nombre2)
                 tvResultat.text = "Résultat : $resultat"
             } else {
                 tvResultat.text = "Veuillez saisir les deux nombres"
