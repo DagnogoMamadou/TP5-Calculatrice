@@ -6,6 +6,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.app.Activity
 import android.widget.Toast
+import android.util.Log
 class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,11 +75,18 @@ class MainActivity : Activity() {
             }
         }
 // Consigne 6 :  Afficher un message d’erreur avec un Toast si l’utilisateur tente une division par zéro.
+
+// Consigne 4 : Introduire un bogue volontaire dans le code (par exemple, une division par zéro non gérée).
         // Division
         btnDiv.setOnClickListener {
             val nombre1 = etNombre1.text.toString().toDouble()
             val nombre2 = etNombre2.text.toString().toDouble()
 
+            // Consigne 6 : Utiliser Log.d et Log.e pour afficher la valeur des variables dans Logcat à des étapes clés.
+            Log.d("CALCULATRICE", "Nombre 1 = $nombre1")
+            Log.d("CALCULATRICE", "Nombre 2 = $nombre2")
+
+ // Consigne 7 : Corriger le bogue, valider avec un test unitaire, faire un commit de correction et fusionner la branche dans main.
             if (nombre2 == 0.0) {
                 Toast.makeText(
                     this@MainActivity,
@@ -86,6 +94,7 @@ class MainActivity : Activity() {
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
+                Log.e("CALCULATRICE", "Division effectuée avec nombre2 = $nombre2")
                 val resultat = nombre1 / nombre2
                 tvResultat.text = "Résultat : $resultat"
             }
